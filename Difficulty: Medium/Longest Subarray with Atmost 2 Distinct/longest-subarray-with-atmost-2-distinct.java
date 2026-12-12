@@ -3,17 +3,17 @@ class Solution {
         // code here
         HashMap<Integer,Integer> map= new HashMap<>();
         int ans=0;
-        int left=0;
-        for(int right=0;right<arr.length;right++){
-            map.put(arr[right],map.getOrDefault(arr[right],0)+1);
+        int l=0;
+        for(int r=0;r<arr.length;r++){
+            map.put(arr[r],map.getOrDefault(arr[r],0)+1);
             while(map.size()>2){
-                map.put(arr[left],map.get(arr[left])-1);
-                if(map.get(arr[left])==0){
-                    map.remove(arr[left]);
+                map.put(arr[l],map.get(arr[l])-1);
+                if(map.get(arr[l])==0){
+                    map.remove(arr[l]);
                 }
-                left++;
+                l++;
             }
-            ans=Math.max(ans,right-left+1);
+            ans=Math.max(ans,r-l+1);
         }
         return ans;
     }
